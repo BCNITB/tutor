@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Python Game Academy - Clases y Objetos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            font-family: 'Arial', sans-serif;
+            color: #E0E0E0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(0,0,0,0.3);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .lesson-title {
+            font-size: 2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #27AE60; /* Primary Accent */
+        }
+
+        .code-block {
+            background: #1A1A1A;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #27AE60; /* Primary Accent */
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-block::before {
+            content: 'Python';
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 12px;
+            color: #888; /* Keep subtle */
+        }
+
+        .interactive-area {
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .input-group {
+            margin: 15px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.15); /* More opaque for contrast */
+            color: #E0E0E0;
+            font-size: 16px;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #F39C12; /* Secondary Accent for focus */
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #27AE60, #F39C12); /* Primary and Secondary Accent */
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .character-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #27AE60, #F39C12); /* Primary and Secondary Accent */
+            transition: width 0.5s ease;
+        }
+
+        .quiz-section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .quiz-question {
+            margin: 20px 0;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .quiz-option:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: #27AE60; /* Primary Accent */
+        }
+
+        .quiz-option.selected {
+            background: rgba(39, 174, 96, 0.3); /* Primary Accent with transparency */
+            border-color: #27AE60; /* Primary Accent */
+        }
+
+        .result-display {
+            background: rgba(0,0,0,0.4);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .game-simulator {
+            background: linear-gradient(45deg, #2C3E50, #34495E);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎮 Python Game Academy</h1>
+            <p>¡Aprende a programar creando videojuegos increíbles!</p>
+            <div style="margin-top: 20px;">
+                <span class="emoji bounce">🐍</span>
+                <span class="emoji bounce" style="animation-delay: 0.2s;">⚔️</span>
+                <span class="emoji bounce" style="animation-delay: 0.4s;">🏆</span>
+            </div>
+        </div>
+
+        <!-- Módulo 9: Clases y Objetos -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">🧩</span>
+                <span>Módulo 9: Clases y Objetos - Construyendo tus Entidades de Juego</span>
+            </div>
+            
+            <p>¡Bienvenido al Módulo 9! Después de aprender sobre funciones, es hora de dar un gran salto en cómo organizamos nuestro código, especialmente en el desarrollo de juegos. Este módulo te introducirá a la <strong>Programación Orientada a Objetos (POO)</strong>, un paradigma que nos permite modelar elementos del mundo real (o del juego) como "objetos" en nuestro código.</p>
+
+            <h3>🤔 ¿Qué es la POO?</h3>
+            <p>La POO es una forma de diseñar programas usando "objetos" que contienen tanto datos (atributos) como funciones (métodos) que operan sobre esos datos. Imagina que cada personaje, cada arma, cada enemigo en tu juego es un objeto. La POO nos ayuda a crear un código más modular, reutilizable y fácil de mantener.</p>
+            
+            <h3>Blueprint 🏗️: Las Clases</h3>
+            <p>Una <strong>clase</strong> es como un plano o una plantilla para crear objetos. No es un objeto en sí mismo, sino la definición de cómo se verá y se comportará un objeto de ese tipo. Por ejemplo, una clase `Personaje` definiría que todo personaje tiene un nombre, vida, y puede atacar.</p>
+            
+            <div class="code-block">
+# Definición de una clase básica para un personaje de juego
+class Personaje:
+    # El método __init__ es el "constructor".
+    # Se llama automáticamente cuando creamos un nuevo objeto de esta clase.
+    # 'self' se refiere a la instancia del objeto que se está creando.
+    def __init__(self, nombre, vida, ataque):
+        self.nombre = nombre  # Atributo: nombre del personaje
+        self.vida = vida      # Atributo: puntos de vida
+        self.ataque = ataque  # Atributo: valor de ataque
+        print(f"¡{self.nombre} ha sido creado con {self.vida} de vida!")
+
+# Las clases no hacen nada por sí solas hasta que creamos objetos.
+            </div>
+            <p>En este ejemplo, `Personaje` es nuestra clase. Los atributos `nombre`, `vida` y `ataque` se definen dentro del método especial `__init__`.</p>
+        </div>
+
+        <!-- Objetos: Las Instancias de tus Entidades -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">👾</span>
+                <span>Objetos: Tus Entidades de Juego en Acción</span>
+            </div>
+            
+            <p>Un <strong>objeto</strong> es una instancia concreta de una clase. Si la clase `Personaje` es el plano, entonces tu héroe "Link" y el "Goblin" son objetos individuales creados a partir de ese plano. Cada objeto tiene sus propios valores para los atributos definidos en la clase.</p>
+            
+            <div class="code-block">
+# Crear objetos (instancias) de la clase Personaje
+heroe = Personaje("Link", 100, 25)
+enemigo = Personaje("Goblin", 50, 10)
+
+# Acceder a los atributos de los objetos
+print(f"El héroe {heroe.nombre} tiene {heroe.vida} de vida.")
+print(f"El enemigo {enemigo.nombre} tiene {enemigo.ataque} de ataque.")
+            </div>
+            <p>Aquí, `heroe` y `enemigo` son objetos. Usamos la sintaxis `objeto.atributo` para acceder a sus propiedades.</p>
+        </div>
+
+        <!-- Métodos: Las Acciones de tus Entidades -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">⚔️</span>
+                <span>Métodos: Las Acciones de tus Entidades de Juego</span>
+            </div>
+            
+            <p>Los <strong>métodos</strong> son funciones que pertenecen a una clase y operan sobre los objetos de esa clase. Son las "acciones" que un objeto puede realizar. Por ejemplo, un personaje puede `atacar()` o `recibir_daño()`.</p>
+            
+            <div class="code-block">
+class Personaje:
+    def __init__(self, nombre, vida, ataque):
+        self.nombre = nombre
+        self.vida = vida
+        self.ataque = ataque
+
+    # Método para que el personaje ataque a otro
+    def atacar(self, objetivo):
+        daño_infligido = self.ataque
+        objetivo.recibir_daño(daño_infligido)
+        print(f"{self.nombre} ataca a {objetivo.nombre} y le inflige {daño_infligido} de daño.")
+
+    # Método para que el personaje reciba daño
+    def recibir_daño(self, cantidad_daño):
+        self.vida -= cantidad_daño
+        if self.vida <= 0:
+            print(f"{self.nombre} ha sido derrotado.")
+        else:
+            print(f"{self.nombre} ahora tiene {self.vida} de vida.")
+
+# Crear personajes
+heroe = Personaje("Caballero", 120, 30)
+enemigo = Personaje("Esqueleto", 60, 15)
+
+# Simular un combate
+heroe.atacar(enemigo)
+enemigo.atacar(heroe)
+heroe.atacar(enemigo) # Segundo ataque del héroe
+            </div>
+            <p>Observa cómo los métodos `atacar` y `recibir_daño` usan `self` para referirse al objeto actual y pueden interactuar con otros objetos.</p>
+        </div>
+
+        <!-- Desafío: Crea tu Propio Juego de Rol Simple -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">🌟</span>
+                <span>Desafío: Crea tu Propio Juego de Rol Simple</span>
+            </div>
+            
+            <p>¡Es tu turno de aplicar lo aprendido! Crea un pequeño juego de rol basado en turnos usando clases y objetos.</p>
+            <p><strong>Objetivo:</strong></p>
+            <ul style="margin: 15px 0 15px 30px;">
+                <li>Define una clase `Monstruo` con atributos como `nombre`, `vida`, `ataque`.</li>
+                <li>Crea al menos dos objetos `Monstruo` diferentes.</li>
+                <li>Implementa un bucle de juego simple donde tu `heroe` (usando la clase `Personaje` que ya vimos) y un `monstruo` se ataquen por turnos hasta que uno sea derrotado.</li>
+                <li>Muestra mensajes claros sobre lo que sucede en cada turno.</li>
+            </ul>
+            
+            <div class="code-block">
+# Tu código aquí
+import random
+
+class Personaje:
+    def __init__(self, nombre, vida, ataque):
+        self.nombre = nombre
+        self.vida = vida
+        self.ataque = ataque
+
+    def atacar(self, objetivo):
+        daño_infligido = self.ataque + random.randint(-5, 5) # Pequeña variación en el ataque
+        daño_infligido = max(0, daño_infligido) # Asegurarse de que el daño no sea negativo
+        objetivo.recibir_daño(daño_infligido)
+        print(f"{self.nombre} ataca a {objetivo.nombre} y le inflige {daño_infligido} de daño.")
+
+    def recibir_daño(self, cantidad_daño):
+        self.vida -= cantidad_daño
+        if self.vida <= 0:
+            self.vida = 0 # Asegurarse de que la vida no sea negativa
+            print(f"{self.nombre} ha sido derrotado.")
+        else:
+            print(f"{self.nombre} ahora tiene {self.vida} de vida.")
+
+class Monstruo:
+    def __init__(self, nombre, vida, ataque):
+        self.nombre = nombre
+        self.vida = vida
+        self.ataque = ataque
+
+    def atacar(self, objetivo):
+        daño_infligido = self.ataque + random.randint(-3, 3)
+        daño_infligido = max(0, daño_infligido)
+        objetivo.recibir_daño(daño_infligido)
+        print(f"{self.nombre} ataca a {objetivo.nombre} y le inflige {daño_infligido} de daño.")
+
+    def recibir_daño(self, cantidad_daño):
+        self.vida -= cantidad_daño
+        if self.vida <= 0:
+            self.vida = 0
+            print(f"{self.nombre} ha sido derrotado.")
+        else:
+            print(f"{self.nombre} ahora tiene {self.vida} de vida.")
+
+# Crear héroe y monstruo
+heroe = Personaje("Valiente Caballero", 150, 20)
+goblin = Monstruo("Goblin Malvado", 80, 10)
+
+print("\n--- ¡Comienza la Batalla! ---\n")
+
+while heroe.vida > 0 and goblin.vida > 0:
+    heroe.atacar(goblin)
+    if goblin.vida <= 0:
+        break # El goblin fue derrotado
+
+    goblin.atacar(heroe)
+    if heroe.vida <= 0:
+        break # El héroe fue derrotado
+
+    print("\n--- Siguiente Turno ---\n")
+
+if heroe.vida > 0:
+    print(f"\n¡{heroe.nombre} ha ganado la batalla!")
+else:
+    print(f"\n¡{goblin.nombre} ha derrotado a {heroe.nombre}!")
+
+            </div>
+            <p>Copia este código en tu entorno Python y ejecútalo para ver la batalla. ¡Experimenta cambiando los valores de vida y ataque!</p>
+        </div>
+
+        <div class="game-card" style="text-align: center; background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+">
+            <h2>🎉 ¡Felicitaciones!</h2>
+            <p>Has completado el módulo sobre Clases y Objetos en Python. Ahora sabes cómo:</p>
+            <ul style="list-style: none; padding: 0; margin: 20px 0;">
+                <li>✅ Entender los fundamentos de la Programación Orientada a Objetos</li>
+                <li>✅ Definir clases como planos para tus entidades de juego</li>
+                <li>✅ Crear objetos (instancias) a partir de tus clases</li>
+                <li>✅ Añadir atributos (datos) y métodos (acciones) a tus objetos</li>
+                <li>✅ Modelar interacciones entre entidades de juego usando POO</li>
+            </ul>
+            <p><strong>¡Estás listo para el próximo nivel de desarrollo de juegos! 🚀</strong></p>
+        </div>
+    </div>
+
+    <script>
+        // No hay scripts interactivos específicos para este módulo,
+        // el enfoque es en el código Python y los conceptos de POO.
+    </script>
+</body>
+</html>

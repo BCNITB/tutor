@@ -1,0 +1,143 @@
+.python {
+    background-color: #282c34; /* Dark background like a terminal */
+    color: #abb2bf; /* Light grey text */
+    font-family: 'Fira Code', 'Cascadia Code', 'Consolas', 'monospace'; /* Monospaced font */
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto; /* Enable horizontal scrolling for long lines */
+    white-space: pre; /* Preserve whitespace and line breaks */
+}
+
+/* Basic syntax highlighting for Python */
+.python .keyword {
+    color: #c678dd; /* Purple for keywords */
+}
+
+.python .string {
+    color: #98c379; /* Green for strings */
+}
+
+.python .comment {
+    color: #5c6370; /* Grey for comments */
+    font-style: italic;
+}
+
+.python .function {
+    color: #61afef; /* Blue for function names */
+}
+
+.python .number {
+    color: #d19a66; /* Orange for numbers */
+}
+
+.python .operator {
+    color: #56b6c2; /* Cyan for operators */
+}
+
+.python .variable {
+    color: #e06c75; /* Red for variables (can be adjusted) */
+}
+
+.strong-p {
+    font-weight: 600;
+}
+
+.sidebar {
+    height: 100%;
+    width: 250px;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: #343a40;
+    padding-top: 20px;
+    color: white;
+    transition: width 0.3s ease; /* Smooth transition for width */
+}
+
+.sidebar.collapsed {
+    width: 80px; /* Collapsed width */
+}
+
+.sidebar.collapsed .sidebar-header h2 {
+    display: none; /* Hide text */
+}
+
+.sidebar.collapsed .sidebar-header {
+    justify-content: center; /* Center toggle button */
+}
+
+.sidebar.collapsed span {
+    display: none; /* Hide link text */
+}
+
+.sidebar a {
+    padding: 10px 15px; /* Restore original padding */
+    text-decoration: none;
+    font-size: 18px;
+    color: white;
+    display: flex; /* Use flexbox for alignment */
+    align-items: center; /* Vertically align icon and text */
+}
+
+.sidebar a:hover,
+.sidebar .components .active a {
+    background-color: #495057; /* Restore hover and active background */
+}
+
+.sidebar a i {
+    margin-right: 10px; /* Space between icon and text */
+}
+
+.sidebar.collapsed a {
+    justify-content: center; /* Center icons when collapsed */
+    padding: 10px 0; /* Adjust padding for collapsed state */
+}
+
+.sidebar.collapsed a i {
+    margin-right: 0; /* Remove margin when collapsed */
+}
+
+.main-content {
+    margin-left: 250px; /* Same as the width of the sidebar */
+    padding: 20px;
+    transition: margin-left 0.3s ease; /* Smooth transition for margin */
+}
+
+.main-content.collapsed {
+    margin-left: 80px; /* Adjust margin when sidebar is collapsed */
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px 20px 15px;
+}
+
+.sidebar-header h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0;
+}
+
+.sidebar-header .btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.sidebar-toggle-icon {
+    transition: transform 0.3s ease;
+}
+
+.sidebar.collapsed .sidebar-toggle-icon {
+    transform: rotate(180deg);
+}
+
+body {
+    background-color: #f8f9fa;
+}
+.card {
+    margin-bottom: 20px;
+}

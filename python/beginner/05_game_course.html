@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Python Game Academy - Listas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            font-family: 'Arial', sans-serif;
+            color: #E0E0E0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(0,0,0,0.3);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .lesson-title {
+            font-size: 2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #27AE60; /* Primary Accent */
+        }
+
+        .code-block {
+            background: #1A1A1A;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #27AE60; /* Primary Accent */
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-block::before {
+            content: 'Python';
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 12px;
+            color: #888; /* Keep subtle */
+        }
+
+        .interactive-area {
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .input-group {
+            margin: 15px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.15); /* More opaque for contrast */
+            color: #E0E0E0;
+            font-size: 16px;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #F39C12; /* Secondary Accent for focus */
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #27AE60, #F39C12); /* Primary and Secondary Accent */
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .character-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #27AE60, #F39C12); /* Primary and Secondary Accent */
+            transition: width 0.5s ease;
+        }
+
+        .quiz-section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .quiz-question {
+            margin: 20px 0;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .quiz-option:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: #27AE60; /* Primary Accent */
+        }
+
+        .quiz-option.selected {
+            background: rgba(39, 174, 96, 0.3); /* Primary Accent with transparency */
+            border-color: #27AE60; /* Primary Accent */
+        }
+
+        .result-display {
+            background: rgba(0,0,0,0.4);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .game-simulator {
+            background: linear-gradient(45deg, #2C3E50, #34495E);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Python Game Academy</h1>
+            <p>¡Aprende a programar creando videojuegos increíbles!</p>
+            <div style="margin-top: 20px;">
+                <span class="emoji bounce">🐍</span>
+                <span class="emoji bounce" style="animation-delay: 0.2s;">📋</span>
+                <span class="emoji bounce" style="animation-delay: 0.4s;">📝</span>
+            </div>
+        </div>
+
+        <!-- Módulo 5: Listas - Colecciones de Tesoros -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">📋</span>
+                <span>Módulo 5: Listas - Colecciones de Tesoros</span>
+            </div>
+            
+            <p>¡Bienvenido, coleccionista! En los videojuegos, a menudo necesitas guardar muchos objetos del mismo tipo: un inventario de ítems, una lista de enemigos, las puntuaciones de los jugadores. Para esto, Python tiene las <strong>listas</strong>, que son como mochilas donde puedes guardar una colección ordenada de cosas.</p>
+
+            <h3>🤔 ¿Qué son las Listas?</h3>
+            <p>Una lista es una colección ordenada y modificable de elementos. Puedes guardar números, textos, o incluso otras listas dentro de una lista. Se definen usando corchetes <code>[]</code> y los elementos se separan por comas.</p>
+            
+            <div class="code-block">
+# Inventario de ítems del jugador
+inventario = ["espada", "escudo", "pocion de vida"]
+
+# Lista de puntuaciones de jugadores
+puntuaciones = [100, 250, 75, 300]
+
+# Lista de enemigos en pantalla
+enemigos_activos = ["Goblin", "Orco", "Slime"]
+            </div>
+
+            <h3>🔍 Acceder a Elementos (Indexación)</h3>
+            <p>Cada elemento en una lista tiene un número de posición, llamado <strong>índice</strong>. En Python, los índices empiezan en <code>0</code>.</p>
+            
+            <div class="code-block">
+# Acceder al primer ítem del inventario
+primer_item = inventario[0] # -> "espada"
+
+# Acceder a la segunda puntuación
+segunda_puntuacion = puntuaciones[1] # -> 250
+
+# Acceder al último enemigo (también puedes usar índices negativos)
+ultimo_enemigo = enemigos_activos[-1] # -> "Slime"
+            </div>
+        </div>
+
+        <!-- Simulador de Listas: Inventario del Jugador -->
+        <div class="game-simulator">
+            <h3>🎯 Simulador de Inventario</h3>
+            <p>Gestiona el inventario de tu héroe. Puedes ver los ítems y acceder a ellos por su posición:</p>
+            
+            <div class="interactive-area">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <div class="input-group">
+                            <label>🎒 Tu Inventario Actual (separado por comas):</label>
+                            <input type="text" id="inventoryInput" value="Espada, Escudo, Poción, Gema" placeholder="Ej: Manzana, Poción, Moneda">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>🔢 Índice del Ítem a Buscar (empezando en 0):</label>
+                            <input type="number" id="itemIndex" value="0" min="0">
+                        </div>
+                        
+                        <button class="btn" onclick="updateAndSearchInventory()">🔍 Actualizar y Buscar</button>
+                    </div>
+                    
+                    <div>
+                        <h4>📋 Código y Resultado:</h4>
+                        <div class="code-block" id="inventoryCode">
+# Tu inventario
+inventario = ["Espada", "Escudo", "Poción", "Gema"]
+
+# Buscar ítem por índice
+item_buscado = inventario[0]
+                        </div>
+                        
+                        <div class="result-display" id="inventoryResult">
+Presiona "Actualizar y Buscar" para ver el ítem.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Módulo 5.1: Modificar Listas -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">🛠️</span>
+                <span>Módulo 5.1: Modificando tus Colecciones</span>
+            </div>
+            
+            <p>Las listas son dinámicas, lo que significa que puedes añadir, quitar o cambiar elementos después de crearlas. ¡Esto es esencial para un inventario que cambia constantemente!</p>
+
+            <h3>➕ Añadir Elementos</h3>
+            <p>Usa <code>.append()</code> para añadir un elemento al final de la lista, o <code>.insert()</code> para añadirlo en una posición específica:</p>
+            
+            <div class="code-block">
+# Añadir un nuevo ítem al inventario
+inventario.append("arco") # inventario ahora es ["espada", "escudo", "pocion de vida", "arco"]
+
+# Insertar un ítem en una posición específica (índice 1)
+inventario.insert(1, "flechas") # inventario ahora es ["espada", "flechas", "escudo", "pocion de vida", "arco"]
+            </div>
+
+            <h3>➖ Quitar Elementos</h3>
+            <p>Usa <code>.remove()</code> para quitar un elemento por su valor, o <code>.pop()</code> para quitarlo por su índice (y obtenerlo):</p>
+            
+            <div class="code-block">
+# Quitar "escudo" del inventario
+inventario.remove("escudo") # inventario ahora es ["espada", "flechas", "pocion de vida", "arco"]
+
+# Quitar el último ítem y guardarlo
+item_vendido = inventario.pop() # item_vendido es "arco", inventario es ["espada", "flechas", "pocion de vida"]
+            </div>
+
+            <h3>✏️ Modificar Elementos</h3>
+            <p>Puedes cambiar el valor de un elemento usando su índice:</p>
+            
+            <div class="code-block">
+# Cambiar la "pocion de vida" por "pocion de mana"
+inventario[2] = "pocion de mana" # inventario ahora es ["espada", "flechas", "pocion de mana"]
+            </div>
+        </div>
+
+        <!-- Simulador de Modificación de Listas: Gestión de Tareas -->
+        <div class="game-simulator">
+            <h3>🎯 Gestor de Tareas del Héroe</h3>
+            <p>Simula las tareas que tu héroe debe completar. Puedes añadir, marcar como completadas (quitar) o cambiar el orden:</p>
+            
+            <div class="interactive-area">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <div class="input-group">
+                            <label>➕ Nueva Tarea:</label>
+                            <input type="text" id="newTaskInput" placeholder="Ej: Derrotar al dragón">
+                            <button class="btn" onclick="addTask()">➕ Añadir Tarea</button>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>✔️ Índice de Tarea Completada (0-basado):</label>
+                            <input type="number" id="completeTaskIndex" value="0" min="0">
+                            <button class="btn" onclick="completeTask()">✔️ Completar Tarea</button>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>✏️ Índice de Tarea a Modificar:</label>
+                            <input type="number" id="modifyTaskIndex" value="0" min="0">
+                            <label>Nuevo Nombre de Tarea:</label>
+                            <input type="text" id="modifiedTaskName" placeholder="Ej: Explorar mazmorra">
+                            <button class="btn" onclick="modifyTask()">✏️ Modificar Tarea</button>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4>📋 Código y Lista de Tareas:</h4>
+                        <div class="code-block" id="taskListCode">
+# Lista de tareas
+tareas = ["Rescatar princesa", "Recoger 10 monedas"]
+                        </div>
+                        
+                        <div class="result-display" id="taskListResult">
+Tareas actuales:
+<ul>
+    <li>Rescatar princesa</li>
+    <li>Recoger 10 monedas</li>
+</ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Interactivo -->
+        <div class="quiz-section">
+            <div class="lesson-title">
+                <span class="emoji">🏆</span>
+                <span>¡Pon a Prueba tus Conocimientos!</span>
+            </div>
+            
+            <div class="quiz-question">
+                <h4>Pregunta 1: Dada la lista <code>items = ["oro", "plata", "bronce"]</code>, ¿cómo accedes a "plata"?</h4>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectOption(this, false, 0)">
+                        <code>items[2]</code>
+                    </div>
+                    <div class="quiz-option" onclick="selectOption(this, true, 0)">
+                        <code>items[1]</code>
+                    </div>
+                    <div class="quiz-option" onclick="selectOption(this, false, 0)">
+                        <code>items[0]</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-question">
+                <h4>Pregunta 2: ¿Qué método usarías para añadir un nuevo ítem al final de la lista <code>inventario</code>?</h4>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectOption(this, false, 1)">
+                        <code>inventario.insert(item)</code>
+                    </div>
+                    <div class="quiz-option" onclick="selectOption(this, true, 1)">
+                        <code>inventario.append(item)</code>
+                    </div>
+                    <div class="quiz-option" onclick="selectOption(this, false, 1)">
+                        <code>inventario.add(item)</code>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn" onclick="checkQuiz()">🎯 Verificar Respuestas</button>
+            <div id="quizResults"></div>
+        </div>
+
+        <div class="game-card" style="text-align: center; background: linear-gradient(45deg, #27AE60, #F39C12);">
+            <h2>🎉 ¡Felicitaciones!</h2>
+            <p>Has completado el módulo de Listas en Python. Ya sabes cómo:</p>
+            <ul style="list-style: none; padding: 0; margin: 20px 0;">
+                <li>✅ Crear y entender qué son las listas</li>
+                <li>✅ Acceder a elementos de una lista usando índices</li>
+                <li>✅ Añadir, quitar y modificar elementos en una lista</li>
+                <li>✅ Aplicar listas para gestionar colecciones en tus juegos</li>
+            </ul>
+            <p><strong>¡Estás listo para el próximo nivel! 🚀</strong></p>
+        </div>
+    </div>
+
+    <script>
+        let currentInventory = ["Espada", "Escudo", "Poción", "Gema"];
+        let tasks = ["Rescatar princesa", "Recoger 10 monedas"];
+        let quizAnswers = [null, null];
+
+        function updateAndSearchInventory() {
+            const inventoryInput = document.getElementById('inventoryInput').value;
+            const itemIndex = parseInt(document.getElementById('itemIndex').value);
+            
+            currentInventory = inventoryInput.split(', ').map(item => item.trim());
+
+            let itemFound = "";
+            let codeOutput = `# Tu inventario\ninventario = ["${currentInventory.join('", "')}"]\n\n`;
+
+            if (itemIndex >= 0 && itemIndex < currentInventory.length) {
+                itemFound = currentInventory[itemIndex];
+                codeOutput += `item_buscado = inventario[${itemIndex}] # -> "${itemFound}"`;
+                document.getElementById('inventoryResult').innerHTML = `<strong>Ítem en el índice ${itemIndex}:</strong> ${itemFound}`;
+            } else {
+                itemFound = "Índice fuera de rango.";
+                codeOutput += `item_buscado = inventario[${itemIndex}] # -> Error: Índice fuera de rango`;
+                document.getElementById('inventoryResult').innerHTML = `<strong style="color: #E74C3C;">Error:</strong> Índice fuera de rango.`;
+            }
+            document.getElementById('inventoryCode').innerText = codeOutput;
+        }
+
+        function renderTaskList() {
+            let listHtml = "<ul>";
+            tasks.forEach(task => {
+                listHtml += `<li>${task}</li>`;
+            });
+            listHtml += "</ul>";
+            document.getElementById('taskListResult').innerHTML = `Tareas actuales:
+${listHtml}`;
+
+            document.getElementById('taskListCode').innerText = `# Lista de tareas\ntareas = ["${tasks.join('", "')}"]`;
+        }
+
+        function addTask() {
+            const newTask = document.getElementById('newTaskInput').value.trim();
+            if (newTask) {
+                tasks.push(newTask);
+                document.getElementById('newTaskInput').value = '';
+                renderTaskList();
+            }
+        }
+
+        function completeTask() {
+            const index = parseInt(document.getElementById('completeTaskIndex').value);
+            if (index >= 0 && index < tasks.length) {
+                const completedTask = tasks.pop(index);
+                renderTaskList();
+            } else {
+                alert("Índice de tarea inválido.");
+            }
+        }
+
+        function modifyTask() {
+            const index = parseInt(document.getElementById('modifyTaskIndex').value);
+            const newName = document.getElementById('modifiedTaskName').value.trim();
+            if (index >= 0 && index < tasks.length && newName) {
+                tasks[index] = newName;
+                document.getElementById('modifiedTaskName').value = '';
+                renderTaskList();
+            } else {
+                alert("Índice o nuevo nombre de tarea inválido.");
+            }
+        }
+        
+        function selectOption(element, isCorrect, questionIndex) {
+            const siblings = element.parentNode.children;
+            for (let sibling of siblings) {
+                sibling.classList.remove('selected');
+            }
+            
+            element.classList.add('selected');
+            quizAnswers[questionIndex] = isCorrect;
+        }
+        
+        function checkQuiz() {
+            let score = 0;
+            let total = quizAnswers.length;
+            
+            for (let answer of quizAnswers) {
+                if (answer === true) score++;
+            }
+            
+            const resultsDiv = document.getElementById('quizResults');
+            const percentage = (score / total) * 100;
+            
+            let message, emoji, color;
+            if (percentage === 100) {
+                message = "¡Perfecto! Eres un maestro de las listas 🏆";
+                emoji = "🎉";
+                color = "#27AE60";
+            } else if (percentage >= 50) {
+                message = "¡Bien hecho! Sigue practicando 👍";
+                emoji = "⭐";
+                color = "#F39C12";
+            } else {
+                message = "Sigue estudiando, ¡puedes hacerlo mejor! 💪";
+                emoji = "📚";
+                color = "#E74C3C";
+            }
+            
+            resultsDiv.innerHTML = `
+                <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid ${color};
+                <h4>${emoji} Resultados del Quiz</h4>
+                <p>Puntuación: ${score}/${total} (${percentage.toFixed(0)}%)</p>
+                <p>${message}</p>
+                </div>
+            `;
+        }
+        
+        // Inicializar la página
+        updateAndSearchInventory();
+        renderTaskList();
+    </script>
+</body>
+</html>

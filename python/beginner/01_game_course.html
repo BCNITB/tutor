@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Python Game Academy - Variables</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            font-family: 'Arial', sans-serif;
+            color: #E0E0E0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(0,0,0,0.3);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .lesson-title {
+            font-size: 2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #27AE60; /* Primary Accent */
+        }
+
+        .code-block {
+            background: #1A1A1A;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #27AE60; /* Primary Accent */
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-block::before {
+            content: 'Python';
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 12px;
+            color: #888; /* Keep subtle */
+        }
+
+        .interactive-area {
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .input-group {
+            margin: 15px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.15); /* More opaque for contrast */
+            color: #E0E0E0;
+            font-size: 16px;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #F39C12; /* Secondary Accent for focus */
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #27AE60, #F39C12); /* Primary and Secondary Accent */
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .character-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #27AE60, #F39C12); /* Primary and Secondary Accent */
+            transition: width 0.5s ease;
+        }
+
+        .quiz-section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .quiz-question {
+            margin: 20px 0;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .quiz-option:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: #27AE60; /* Primary Accent */
+        }
+
+        .quiz-option.selected {
+            background: rgba(39, 174, 96, 0.3); /* Primary Accent with transparency */
+            border-color: #27AE60; /* Primary Accent */
+        }
+
+        .result-display {
+            background: rgba(0,0,0,0.4);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .game-simulator {
+            background: linear-gradient(45deg, #2C3E50, #34495E);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎮 Python Game Academy</h1>
+            <p>¡Aprende a programar creando videojuegos increíbles!</p>
+            <div style="margin-top: 20px;">
+                <span class="emoji bounce">🐍</span>
+                <span class="emoji bounce" style="animation-delay: 0.2s;">⚔️</span>
+                <span class="emoji bounce" style="animation-delay: 0.4s;">🏆</span>
+            </div>
+        </div>
+
+        <!-- Módulo 1: Introducción a Variables -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">📦</span>
+                <span>Módulo 1: Variables - Los Cofres del Tesoro</span>
+            </div>
+            
+            <p>¡Bienvenido, futuro programador de videojuegos! 🎊 En este módulo aprenderás sobre las <strong>variables</strong>, que son como cofres donde guardamos información importante para nuestros juegos.</p>
+
+            <h3>🤔 ¿Qué son las Variables?</h3>
+            <p>Imagina que estás jugando un RPG. Tu personaje tiene:</p>
+            <ul style="margin: 15px 0 15px 30px;">
+                <li>❤️ Vida (Health Points)</li>
+                <li>⚡ Energía (Mana Points)</li>
+                <li>🪙 Monedas de oro</li>
+                <li>📛 Un nombre</li>
+            </ul>
+            
+            <p>En Python, guardamos esta información en <strong>variables</strong>:</p>
+            
+            <div class="code-block">
+# Variables de nuestro héroe
+nombre_heroe = "Dragón Slayer"
+vida = 100
+mana = 50
+monedas = 250
+nivel = 1
+            </div>
+        </div>
+
+        <!-- Simulador de Personaje -->
+        <div class="game-simulator">
+            <h3>🎯 ¡Crea Tu Propio Héroe!</h3>
+            <p>Usa el formulario para crear tu personaje y ver cómo se guardan los datos en variables:</p>
+            
+            <div class="interactive-area">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <div class="input-group">
+                            <label>🦸 Nombre del Héroe:</label>
+                            <input type="text" id="heroName" placeholder="Ej: Caballero Oscuro" value="Aventurero">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>❤️ Puntos de Vida:</label>
+                            <input type="number" id="heroHealth" value="100" min="1" max="200">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>⚡ Puntos de Maná:</label>
+                            <input type="number" id="heroMana" value="50" min="0" max="100">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>🪙 Monedas de Oro:</label>
+                            <input type="number" id="heroCoins" value="100" min="0" max="1000">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>🎭 Clase del Personaje:</label>
+                            <select id="heroClass">
+                                <option value="Guerrero">⚔️ Guerrero</option>
+                                <option value="Mago">🔮 Mago</option>
+                                <option value="Arquero">🏹 Arquero</option>
+                                <option value="Paladín">🛡️ Paladín</option>
+                            </select>
+                        </div>
+                        
+                        <button class="btn" onclick="createHero()">✨ Crear Héroe</button>
+                    </div>
+                    
+                    <div>
+                        <h4>📋 Variables en Python:</h4>
+                        <div class="code-block" id="heroCode">
+# Tu código aparecerá aquí
+nombre_heroe = "Aventurero"
+vida = 100
+mana = 50
+monedas = 100
+clase = "Guerrero"
+                        </div>
+                        
+                        <div class="character-stats" id="heroStats">
+                            <div class="stat-card">
+                                <h4>🦸 Aventurero</h4>
+                                <p>Clase: ⚔️ Guerrero</p>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%"></div>
+                                </div>
+                                <p>❤️ 100/100 HP</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tipos de Variables -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">🏷️</span>
+                <span>Tipos de Variables en Videojuegos</span>
+            </div>
+            
+            <p>En Python, las variables pueden guardar diferentes tipos de información:</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin: 20px 0;">
+                <div class="stat-card">
+                    <h4>🔤 Texto (String)</h4>
+                    <div class="code-block">
+nombre = "Link"
+dialogo = "¡Hola aventurero!"
+                    </div>
+                    <p>Para nombres, mensajes y texto en general</p>
+                </div>
+                
+                <div class="stat-card">
+                    <h4>🔢 Números Enteros (int)</h4>
+                    <div class="code-block">
+vida = 100
+nivel = 5
+monedas = 250
+                    </div>
+                    <p>Para puntuaciones, vidas, niveles</p>
+                </div>
+                
+                <div class="stat-card">
+                    <h4>💫 Números Decimales (float)</h4>
+                    <div class="code-block">
+velocidad = 2.5
+precision = 0.85
+peso = 15.7
+                    </div>
+                    <p>Para velocidades, porcentajes, física</p>
+                </div>
+                
+                <div class="stat-card">
+                    <h4>✅ Verdadero/Falso (bool)</h4>
+                    <div class="code-block">
+esta_vivo = True
+tiene_llave = False
+jefe_derrotado = False
+                    </div>
+                    <p>Para estados del juego</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Laboratorio de Experimentos -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">⚗️</span>
+                <span>Laboratorio: Operaciones con Variables</span>
+            </div>
+            
+            <p>¡Experimenta con las variables! Simula situaciones típicas de videojuegos:</p>
+            
+            <div class="interactive-area">
+                <h4>🎯 Simulador de Combate</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <div class="input-group">
+                            <label>⚔️ Daño del Ataque:</label>
+                            <input type="number" id="damage" value="25" min="1" max="50">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>🛡️ Defensa del Enemigo:</label>
+                            <input type="number" id="defense" value="10" min="0" max="30">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>❤️ Vida del Enemigo:</label>
+                            <input type="number" id="enemyHealth" value="80" min="1" max="150">
+                        </div>
+                        
+                        <button class="btn" onclick="simulateCombat()">⚔️ ¡Atacar!</button>
+                    </div>
+                    
+                    <div>
+                        <h4>📊 Cálculos en Python:</h4>
+                        <div class="code-block" id="combatCode">
+# Simulación de combate
+damage = 25
+defense = 10
+enemy_health = 80
+
+# Calcular daño real
+real_damage = damage - defense
+new_health = enemy_health - real_damage
+                        </div>
+                        
+                        <div class="result-display" id="combatResult">
+Presiona "¡Atacar!" para ver los resultados
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Interactivo -->
+        <div class="quiz-section">
+            <div class="lesson-title">
+                <span class="emoji">🏆</span>
+                <span>¡Pon a Prueba tus Conocimientos!</span>
+            </div>
+            
+            <div class="quiz-question">
+                <h4>Pregunta 1: ¿Cuál es la forma correcta de crear una variable para el nombre de un jugador?</h4>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectOption(this, false)">
+                        <code>nombre jugador = "Ana"</code>
+                    </div>
+                    <div class="quiz-option" onclick="selectOption(this, true)">
+                        <code>nombre_jugador = "Ana"</code>
+                    </div>
+                    <div class="quiz-option" onclick="selectOption(this, false)">
+                        <code>nombre-jugador = "Ana"</code>
+                    </div>
+                    <div class="quiz-option" onclick="selectOption(this, false)">
+                        <code>NOMBRE JUGADOR = "Ana"</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-question">
+                <h4>Pregunta 2: Si un jugador tiene 100 monedas y compra un objeto que cuesta 35 monedas, ¿cómo calculamos las monedas restantes?</h4>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectOption(this, false)">
+                        <code>monedas = 100 + 35</code>
+                    </div>
+                    <div class="quiz-option" onclick="selectOption(this, true)">
+                        <code>monedas_restantes = 100 - 35</code>
+                    </div>
+                    <div class="quiz-option" onclick="selectOption(this, false)">
+                        <code>monedas = 35 - 100</code>
+                    </div>
+                    <div class="quiz-option" onclick="selectOption(this, false)">
+                        <code>total = 100 * 35</code>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn" onclick="checkQuiz()">🎯 Verificar Respuestas</button>
+            <div id="quizResults"></div>
+        </div>
+
+        <!-- Desafío Final -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">🏅</span>
+                <span>Desafío Final: Sistema de Inventory</span>
+            </div>
+            
+            <p>¡Crea un sistema básico de inventario para tu videojuego!</p>
+            
+            <div class="interactive-area">
+                <h4>🎒 Inventario del Jugador</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <div class="input-group">
+                            <label>🗡️ Espadas:</label>
+                            <input type="number" id="swords" value="2" min="0">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>🛡️ Escudos:</label>
+                            <input type="number" id="shields" value="1" min="0">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>🧪 Pociones:</label>
+                            <input type="number" id="potions" value="5" min="0">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>💎 Gemas:</label>
+                            <input type="number" id="gems" value="3" min="0">
+                        </div>
+                        
+                        <button class="btn" onclick="updateInventory()">📦 Actualizar Inventario</button>
+                    </div>
+                    
+                    <div>
+                        <h4>📋 Código del Inventario:</h4>
+                        <div class="code-block" id="inventoryCode">
+# Inventario del jugador
+espadas = 2
+escudos = 1
+pociones = 5
+gemas = 3
+
+# Total de objetos
+total_objetos = espadas + escudos + pociones + gemas
+                        </div>
+                        
+                        <div class="result-display" id="inventoryResult">
+Total de objetos: 11
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-card" style="text-align: center; background: linear-gradient(45deg, #ff6b6b, #ee5a24);">
+            <h2>🎉 ¡Felicitaciones!</h2>
+            <p>Has completado el primer módulo sobre variables en Python. Ya sabes cómo:</p>
+            <ul style="list-style: none; padding: 0; margin: 20px 0;">
+                <li>✅ Crear variables para personajes de videojuegos</li>
+                <li>✅ Usar diferentes tipos de datos (string, int, float, bool)</li>
+                <li>✅ Realizar operaciones básicas con variables</li>
+                <li>✅ Aplicar variables en simulaciones de juegos</li>
+            </ul>
+            <p><strong>¡Estás listo para el próximo nivel! 🚀</strong></p>
+        </div>
+    </div>
+
+    <script>
+        let quizAnswers = [null, null];
+        
+        function createHero() {
+            const name = document.getElementById('heroName').value || 'Héroe Sin Nombre';
+            const health = document.getElementById('heroHealth').value;
+            const mana = document.getElementById('heroMana').value;
+            const coins = document.getElementById('heroCoins').value;
+            const heroClass = document.getElementById('heroClass').value;
+            
+            // Actualizar código
+            const codeBlock = document.getElementById('heroCode');
+            codeBlock.innerHTML = `# Variables de tu héroe
+nombre_heroe = "${name}"
+vida = ${health}
+mana = ${mana}
+monedas = ${coins}
+clase = "${heroClass}"
+
+# ¡Tu héroe está listo para la aventura!`;
+            
+            // Actualizar estadísticas visuales
+            const statsDiv = document.getElementById('heroStats');
+            const classEmojis = {
+                'Guerrero': '⚔️',
+                'Mago': '🔮',
+                'Arquero': '🏹',
+                'Paladín': '🛡️'
+            };
+            
+            const healthPercent = (health / 200) * 100;
+            const manaPercent = (mana / 100) * 100;
+            
+            statsDiv.innerHTML = `
+                <div class="stat-card">
+                    <h4>🦸 ${name}</h4>
+                    <p>Clase: ${classEmojis[heroClass]} ${heroClass}</p>
+                    <p>💰 ${coins} monedas</p>
+                </div>
+                <div class="stat-card">
+                    <p>❤️ Vida: ${health}/200</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${healthPercent}%; background: linear-gradient(90deg, #ff4757, #ff3838);"></div>
+                    </div>
+                    <p>⚡ Maná: ${mana}/100</p>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${manaPercent}%; background: linear-gradient(90deg, #3742fa, #2f3542);"></div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        function simulateCombat() {
+            const damage = parseInt(document.getElementById('damage').value);
+            const defense = parseInt(document.getElementById('defense').value);
+            const enemyHealth = parseInt(document.getElementById('enemyHealth').value);
+            
+            const realDamage = Math.max(0, damage - defense);
+            const newHealth = Math.max(0, enemyHealth - realDamage);
+            
+            // Actualizar código
+            document.getElementById('combatCode').innerHTML = `# Simulación de combate
+damage = ${damage}
+defense = ${defense}
+enemy_health = ${enemyHealth}
+
+# Calcular daño real
+real_damage = damage - defense  # ${damage} - ${defense} = ${damage - defense}
+real_damage = max(0, real_damage)  # No puede ser negativo: ${realDamage}
+
+# Aplicar daño
+new_health = enemy_health - real_damage  # ${enemyHealth} - ${realDamage} = ${newHealth}`;
+            
+            // Mostrar resultado
+            const resultDiv = document.getElementById('combatResult');
+            if (newHealth <= 0) {
+                resultDiv.innerHTML = `
+                    <strong style="color: #00ff88;">¡ENEMIGO DERROTADO! 🏆</strong><br>
+                    Daño infligido: ${realDamage}<br>
+                    Vida restante del enemigo: 0<br>
+                    <em>¡Has ganado experiencia!</em>
+                `;
+            } else {
+                resultDiv.innerHTML = `
+                    <strong style="color: #ffa500;">¡Golpe exitoso! ⚔️</strong><br>
+                    Daño infligido: ${realDamage}<br>
+                    Vida restante del enemigo: ${newHealth}<br>
+                    <em>El enemigo sigue en pie...</em>
+                `;
+            }
+        }
+        
+        function selectOption(element, isCorrect) {
+            // Remover selección previa en este grupo
+            const siblings = element.parentNode.children;
+            for (let sibling of siblings) {
+                sibling.classList.remove('selected');
+            }
+            
+            element.classList.add('selected');
+            
+            // Guardar respuesta
+            const questionIndex = Array.from(element.closest('.quiz-question').parentNode.children).indexOf(element.closest('.quiz-question'));
+            quizAnswers[questionIndex] = isCorrect;
+        }
+        
+        function checkQuiz() {
+            let score = 0;
+            let total = quizAnswers.length;
+            
+            for (let answer of quizAnswers) {
+                if (answer === true) score++;
+            }
+            
+            const resultsDiv = document.getElementById('quizResults');
+            const percentage = (score / total) * 100;
+            
+            let message, emoji, color;
+            if (percentage === 100) {
+                message = "¡Perfecto! Eres un maestro de las variables 🏆";
+                emoji = "🎉";
+                color = "#00ff88";
+            } else if (percentage >= 50) {
+                message = "¡Bien hecho! Sigue practicando 👍";
+                emoji = "⭐";
+                color = "#ffa500";
+            } else {
+                message = "Sigue estudiando, ¡puedes hacerlo mejor! 💪";
+                emoji = "📚";
+                color = "#ff6b6b";
+            }
+            
+            resultsDiv.innerHTML = `
+                <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid ${color};">
+                    <h4 style="color: ${color};">${emoji} Resultados del Quiz</h4>
+                    <p>Puntuación: ${score}/${total} (${percentage}%)</p>
+                    <p>${message}</p>
+                </div>
+            `;
+        }
+        
+        function updateInventory() {
+            const swords = parseInt(document.getElementById('swords').value);
+            const shields = parseInt(document.getElementById('shields').value);
+            const potions = parseInt(document.getElementById('potions').value);
+            const gems = parseInt(document.getElementById('gems').value);
+            
+            const total = swords + shields + potions + gems;
+            
+            document.getElementById('inventoryCode').innerHTML = `# Inventario del jugador
+espadas = ${swords}
+escudos = ${shields}
+pociones = ${potions}
+gemas = ${gems}
+
+# Total de objetos
+total_objetos = espadas + escudos + pociones + gemas
+print(f"Tienes {total_objetos} objetos en tu inventario")`;
+            
+            document.getElementById('inventoryResult').innerHTML = `
+                Total de objetos: ${total}<br>
+                🗡️ Espadas: ${swords}<br>
+                🛡️ Escudos: ${shields}<br>
+                🧪 Pociones: ${potions}<br>
+                💎 Gemas: ${gems}
+            `;
+        }
+        
+        // Inicializar la página
+        createHero();
+    </script>
+</body>
+</html>

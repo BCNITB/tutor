@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Python Game Academy - Manejo de Errores y Excepciones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            font-family: 'Arial', sans-serif;
+            color: #E0E0E0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(0,0,0,0.3);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .lesson-title {
+            font-size: 2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #27AE60; /* Primary Accent */
+        }
+
+        .code-block {
+            background: #1A1A1A;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #27AE60; /* Primary Accent */
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-block::before {
+            content: 'Python';
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 12px;
+            color: #888; /* Keep subtle */
+        }
+
+        .interactive-area {
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .input-group {
+            margin: 15px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.15); /* More opaque for contrast */
+            color: #E0E0E0;
+            font-size: 16px;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #F39C12; /* Secondary Accent for focus */
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #27AE60, #F39C12); /* Primary and Secondary Accent */
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .character-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #27AE60, #F39C12); /* Primary and Secondary Accent */
+            transition: width 0.5s ease;
+        }
+
+        .quiz-section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .quiz-question {
+            margin: 20px 0;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .quiz-option:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: #27AE60; /* Primary Accent */
+        }
+
+        .quiz-option.selected {
+            background: rgba(39, 174, 96, 0.3); /* Primary Accent with transparency */
+            border-color: #27AE60; /* Primary Accent */
+        }
+
+        .result-display {
+            background: rgba(0,0,0,0.4);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .game-simulator {
+            background: linear-gradient(45deg, #2C3E50, #34495E);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎮 Python Game Academy</h1>
+            <p>¡Aprende a programar creando videojuegos increíbles!</p>
+            <div style="margin-top: 20px;">
+                <span class="emoji bounce">🐍</span>
+                <span class="emoji bounce" style="animation-delay: 0.2s;">⚔️</span>
+                <span class="emoji bounce" style="animation-delay: 0.4s;">🏆</span>
+            </div>
+        </div>
+
+        <!-- Módulo 13: Manejo de Errores y Excepciones -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">🚨</span>
+                <span>Módulo 13: Manejo de Errores y Excepciones - Haciendo tu Juego Robusto</span>
+            </div>
+            
+            <p>¡Bienvenido al Módulo 13! Hasta ahora, hemos aprendido a escribir código que hace cosas increíbles. Pero, ¿qué pasa cuando algo sale mal? Los programas no siempre funcionan como esperamos. Pueden ocurrir errores debido a entradas de usuario incorrectas, archivos que no existen, o problemas lógicos. Aquí es donde entra el <strong>Manejo de Errores y Excepciones</strong>, una habilidad crucial para hacer que tus juegos sean robustos y amigables para el usuario.</p>
+
+            <h3>🤔 ¿Qué son los Errores y las Excepciones?</h3>
+            <p>En Python, hay dos tipos principales de problemas que pueden detener tu programa:</p>
+            <ul style="margin: 15px 0 15px 30px;">
+                <li><strong>Errores de Sintaxis:</strong> Son errores que Python detecta antes de ejecutar el código (por ejemplo, un paréntesis que falta). El programa ni siquiera arranca.</li>
+                <li><strong>Excepciones (Errores en Tiempo de Ejecución):</strong> Son problemas que ocurren mientras el programa se está ejecutando (por ejemplo, intentar dividir por cero, o acceder a un archivo que no existe). Si no se manejan, detienen el programa.</li>
+            </ul>
+            
+            <p>Nos centraremos en las <strong>excepciones</strong>, ya que podemos "atraparlas" y manejarlas para que nuestro programa no se caiga.</p>
+        </div>
+
+        <!-- El Bloque try-except Básico -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">🛡️</span>
+                <span>El Bloque <code>try-except</code> Básico</span>
+            </div>
+            
+            <p>La forma fundamental de manejar excepciones en Python es con el bloque <code>try-except</code>. El código que podría causar un error se coloca dentro del bloque <code>try</code>. Si ocurre una excepción, el control salta al bloque <code>except</code>.</p>
+            
+            <div class="code-block">
+# Ejemplo: Intentar convertir una entrada de texto a número
+try:
+    puntuacion_str = input("Introduce tu puntuación (solo números): ")
+    puntuacion = int(puntuacion_str)
+    print(f"Tu puntuación es: {puntuacion}")
+except ValueError:
+    print("¡Error! Eso no es un número válido. Por favor, introduce solo dígitos.")
+
+print("El programa continúa después del manejo de errores.")
+            </div>
+            <p>En este ejemplo, si el usuario introduce "hola" en lugar de un número, se lanzará un <code>ValueError</code>, que será capturado por el bloque <code>except ValueError</code>, y se imprimirá el mensaje de error en lugar de que el programa se detenga.</p>
+        </div>
+
+        <!-- Manejando Excepciones Específicas -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">🎯</span>
+                <span>Manejando Excepciones Específicas</span>
+            </div>
+            
+            <p>Puedes tener múltiples bloques <code>except</code> para manejar diferentes tipos de excepciones. Esto te permite dar mensajes de error más específicos.</p>
+            
+            <div class="code-block">
+# Ejemplo: División en un juego
+try:
+    jugadores = int(input("¿Cuántos jugadores hay? "))
+    recompensas = 100
+    recompensa_por_jugador = recompensas / jugadores
+    print(f"Cada jugador recibe {recompensa_por_jugador} puntos de recompensa.")
+except ValueError:
+    print("Error: El número de jugadores debe ser un número entero.")
+except ZeroDivisionError:
+    print("Error: No puedes dividir recompensas entre cero jugadores. ¡Necesitas al menos uno!")
+except Exception as e: # Captura cualquier otra excepción no especificada
+    print(f"Ocurrió un error inesperado: {e}")
+            </div>
+            <p>Es una buena práctica ser lo más específico posible con las excepciones que capturas. <code>Exception</code> es una clase base que captura cualquier tipo de excepción, pero úsala con precaución.</p>
+        </div>
+
+        <!-- Los Bloques else y finally -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">✅</span>
+                <span>Los Bloques <code>else</code> y <code>finally</code></span>
+            </div>
+            
+            <p>Además de <code>try</code> y <code>except</code>, puedes usar:</p>
+            <ul style="margin: 15px 0 15px 30px;">
+                <li><code>else</code>: El código en este bloque se ejecuta si <strong>no</strong> ocurre ninguna excepción en el bloque <code>try</code>.</li>
+                <li><code>finally</code>: El código en este bloque se ejecuta <strong>siempre</strong>, haya ocurrido una excepción o no. Es útil para limpiar recursos (como cerrar archivos).</li>
+            </ul>
+            
+            <div class="code-block">
+# Ejemplo: Cargar configuración de juego
+nombre_archivo = "config.txt"
+try:
+    with open(nombre_archivo, "r") as f:
+        configuracion = f.read()
+    print(f"Configuración cargada: {configuracion}")
+except FileNotFoundError:
+    print(f"Advertencia: El archivo {nombre_archivo} no se encontró. Usando configuración por defecto.")
+    configuracion = "nivel_inicial=1, dificultad=normal"
+except Exception as e:
+    print(f"Error inesperado al cargar la configuración: {e}")
+else:
+    print("La carga de configuración se completó sin errores.")
+finally:
+    print("Proceso de configuración finalizado.")
+            </div>
+        </div>
+
+        <!-- Aplicación Interactiva: Simulador de Entrada Segura -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">🕹️</span>
+                <span>Aplicación Interactiva: Simulador de Entrada Segura</span>
+            </label>
+            
+            <p>¡Experimenta cómo el manejo de excepciones puede hacer que tu programa sea más robusto al procesar entradas de usuario!</p>
+            
+            <div class="interactive-area">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <div class="input-group">
+                            <label>Introduce un número para la vida del personaje:</label>
+                            <input type="text" id="lifeInput" value="100">
+                        </div>
+                        <div class="input-group">
+                            <label>Introduce un número para el daño recibido:</label>
+                            <input type="text" id="damageInput" value="20">
+                        </div>
+                        <button class="btn" onclick="simulateCombatCalculation()">⚔️ Calcular Vida Restante</button>
+                    </div>
+                    
+                    <div>
+                        <h4>Resultados:</h4>
+                        <div class="result-display" id="calculationResult">
+                            <p>Introduce valores y calcula.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-card" style="text-align: center; background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+">
+            <h2>🎉 ¡Felicitaciones!</h2>
+            <p>Has completado el módulo sobre Manejo de Errores y Excepciones en Python. Ahora sabes cómo:</p>
+            <ul style="list-style: none; padding: 0; margin: 20px 0;">
+                <li>✅ Entender la diferencia entre errores y excepciones</li>
+                <li>✅ Usar el bloque <code>try-except</code> para capturar y manejar excepciones</li>
+                <li>✅ Manejar diferentes tipos de excepciones de forma específica</li>
+                <li>✅ Utilizar los bloques <code>else</code> y <code>finally</code></li>
+                <li>✅ Escribir código más robusto y tolerante a fallos para tus juegos</li>
+            </ul>
+            <p><strong>¡Tu juego ahora es mucho más resistente a los problemas! 🚀</strong></p>
+        </div>
+    </div>
+
+    <script>
+        function simulateCombatCalculation() {
+            const lifeInput = document.getElementById('lifeInput').value;
+            const damageInput = document.getElementById('damageInput').value;
+            const resultDisplay = document.getElementById('calculationResult');
+
+            let life = 0;
+            let damage = 0;
+            let errorMessage = null;
+
+            try {
+                life = parseInt(lifeInput);
+                if (isNaN(life)) {
+                    throw new Error("La vida debe ser un número válido.");
+                }
+
+                damage = parseInt(damageInput);
+                if (isNaN(damage)) {
+                    throw new Error("El daño debe ser un número válido.");
+                }
+
+                if (life < 0 || damage < 0) {
+                    throw new Error("La vida y el daño no pueden ser negativos.");
+                }
+
+                const remainingLife = life - damage;
+                resultDisplay.innerHTML = `<p>Vida inicial: ${life}</p><p>Daño recibido: ${damage}</p><p><strong>Vida restante: ${remainingLife}</strong></p>`;
+
+            } catch (e) {
+                errorMessage = e.message;
+                resultDisplay.innerHTML = `<p style="color: #ff6b6b;">Error: ${errorMessage}</p>`;
+            }
+        }
+
+        // Inicializar la interfaz al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            simulateCombatCalculation(); // Realizar un cálculo inicial
+        });
+    </script>
+</body>
+</html>

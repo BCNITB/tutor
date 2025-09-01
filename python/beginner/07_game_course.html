@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚙️ Python Game Academy - Funciones</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            font-family: 'Arial', sans-serif;
+            color: #E0E0E0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(0,0,0,0.3);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .lesson-title {
+            font-size: 2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #27AE60; /* Primary Accent */
+        }
+
+        .code-block {
+            background: #1A1A1A;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #27AE60; /* Primary Accent */
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-block::before {
+            content: 'Python';
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 12px;
+            color: #888; /* Keep subtle */
+        }
+
+        .interactive-area {
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .input-group {
+            margin: 15px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.15); /* More opaque for contrast */
+            color: #E0E0E0;
+            font-size: 16px;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #F39C12; /* Secondary Accent for focus */
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #27AE60, #F39C12); /* Primary and Secondary Accent */
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .character-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #27AE60, #F39C12); /* Primary and Secondary Accent */
+            transition: width 0.5s ease;
+        }
+
+        .quiz-section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .quiz-question {
+            margin: 20px 0;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .quiz-option:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: #27AE60; /* Primary Accent */
+        }
+
+        .quiz-option.selected {
+            background: rgba(39, 174, 96, 0.3); /* Primary Accent with transparency */
+            border-color: #27AE60; /* Primary Accent */
+        }
+
+        .result-display {
+            background: rgba(0,0,0,0.4);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .game-simulator {
+            background: linear-gradient(45deg, #2C3E50, #34495E);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚙️ Python Game Academy</h1>
+            <p>¡Aprende a programar creando videojuegos increíbles!</p>
+            <div style="margin-top: 20px;">
+                <span class="emoji bounce">🐍</span>
+                <span class="emoji bounce" style="animation-delay: 0.2s;">🛠️</span>
+                <span class="emoji bounce" style="animation-delay: 0.4s;">🔄</span>
+            </div>
+        </div>
+
+        <!-- Módulo 7: Funciones - Tus Herramientas Especiales -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">🛠️</span>
+                <span>Módulo 7: Funciones - Tus Herramientas Especiales</span>
+            </div>
+            
+            <p>¡Felicidades, ingeniero de juegos! Has aprendido a manejar variables, operaciones, decisiones y repeticiones. Ahora, es el momento de organizar tu código como un verdadero profesional. Las <strong>funciones</strong> son como tus herramientas especiales: te permiten empaquetar un conjunto de instrucciones para usarlas una y otra vez, ¡sin repetir código!</p>
+
+            <h3>🤔 ¿Qué son las Funciones?</h3>
+            <p>Imagina que en tu juego necesitas calcular el daño de un ataque, curar a un personaje o mostrar un mensaje en pantalla. En lugar de escribir el mismo código cada vez, puedes crear una función para esa tarea. Una función es un bloque de código que solo se ejecuta cuando se le llama.</p>
+            
+            <div class="code-block">
+# Definición de una función simple
+def saludar_jugador():
+    print("¡Bienvenido a la aventura!")
+
+# Llamada a la función
+saludar_jugador()
+# Salida: ¡Bienvenido a la aventura!
+
+# Función con parámetros (información de entrada)
+def calcular_dano(ataque, defensa):
+    dano_real = max(0, ataque - defensa)
+    return dano_real # La función devuelve un valor
+
+# Llamada a la función con parámetros
+dano_infligido = calcular_dano(50, 15)
+print(f"El daño infligido es: {dano_infligido}")
+# Salida: El daño infligido es: 35
+            </div>
+        </div>
+
+        <!-- Simulador de Funciones: Sistema de Combate Modular -->
+        <div class="game-simulator">
+            <h3>🎯 Simulador de Combate Modular</h3>
+            <p>Usa funciones para simular un sistema de combate más organizado:</p>
+            
+            <div class="interactive-area">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <div class="input-group">
+                            <label>⚔️ Ataque del Héroe:</label>
+                            <input type="number" id="heroAttack" value="60" min="1">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>🛡️ Defensa del Enemigo:</label>
+                            <input type="number" id="enemyDefense" value="20" min="0">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>❤️ Vida del Enemigo:</label>
+                            <input type="number" id="enemyHealth" value="150" min="1">
+                        </div>
+                        
+                        <button class="btn" onclick="runCombatSimulation()">💥 Iniciar Combate</button>
+                    </div>
+                    
+                    <div>
+                        <h4>📋 Código y Resultado:</h4>
+                        <div class="code-block" id="combatFunctionCode">
+# Definición de la función de daño
+def calcular_dano(ataque, defensa):
+    dano_real = max(0, ataque - defensa)
+    return dano_real
+
+# Variables del combate
+ataque_heroe = 60
+defensa_enemigo = 20
+vida_enemigo = 150
+
+# Simulación
+dano_infligido = calcular_dano(ataque_heroe, defensa_enemigo)
+vida_enemigo_final = vida_enemigo - dano_infligido
+                        </div>
+                        
+                        <div class="result-display" id="combatFunctionResult">
+Presiona "Iniciar Combate" para ver la simulación.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Módulo 7.1: Parámetros y Valores de Retorno -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">🔄</span>
+                <span>Módulo 7.1: Entradas y Salidas de tus Herramientas</span>
+            </div>
+            
+            <p>Las funciones pueden ser aún más poderosas si les das información (<strong>parámetros</strong>) y si te devuelven un resultado (<strong>valor de retorno</strong>).</p>
+
+            <h3>➡️ Parámetros (Argumentos)</h3>
+            <p>Son las variables que pasas a una función cuando la llamas. La función usa estos valores para realizar su tarea:</p>
+            
+            <div class="code-block">
+# Función para curar a un personaje
+def curar_personaje(vida_actual, cantidad_curacion):
+    nueva_vida = vida_actual + cantidad_curacion
+    print(f"Vida después de curar: {nueva_vida}")
+
+# Llamada con diferentes parámetros
+curar_personaje(80, 20) # -> Vida después de curar: 100
+curar_personaje(50, 30) # -> Vida después de curar: 80
+            </div>
+
+            <h3>⬅️ Valores de Retorno (<code>return</code>)</h3>
+            <p>La palabra clave <code>return</code> permite que una función envíe un resultado de vuelta al lugar donde fue llamada. Esto es útil cuando necesitas usar el resultado de una función en otros cálculos o decisiones.</p>
+            
+            <div class="code-block">
+# Función que devuelve el estado del juego
+def verificar_estado_juego(vida_jugador, enemigos_restantes):
+    if vida_jugador <= 0:
+        return "Game Over"
+    elif enemigos_restantes == 0:
+        return "Victoria"
+    else:
+        return "En progreso"
+
+# Usando el valor de retorno
+estado = verificar_estado_juego(10, 0)
+print(f"Estado del juego: {estado}") # -> Estado del juego: Victoria
+            </div>
+        </div>
+
+        <!-- Simulador de Funciones: Sistema de Puntuación -->
+        <div class="game-simulator">
+            <h3>🎯 Sistema de Puntuación Dinámico</h3>
+            <p>Calcula la puntuación final de un jugador usando una función que considera bonificaciones:</p>
+            
+            <div class="interactive-area">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <div class="input-group">
+                            <label>🌟 Puntuación Base:</label>
+                            <input type="number" id="baseScore" value="1000" min="0">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>💰 Monedas Recogidas:</label>
+                            <input type="number" id="coinsCollected" value="50" min="0">
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>⏱️ Tiempo Restante (segundos):</label>
+                            <input type="number" id="timeLeft" value="30" min="0">
+                        </div>
+                        
+                        <button class="btn" onclick="calculateFinalScore()">📈 Calcular Puntuación</button>
+                    </div>
+                    
+                    <div>
+                        <h4>📋 Código y Puntuación Final:</h4>
+                        <div class="code-block" id="scoreFunctionCode">
+# Función para calcular la puntuación
+def calcular_puntuacion_final(puntuacion_base, monedas, tiempo):
+    bonificacion_monedas = monedas * 2
+    bonificacion_tiempo = tiempo * 5
+    puntuacion_total = puntuacion_base + bonificacion_monedas + bonificacion_tiempo
+    return puntuacion_total
+
+# Variables
+puntuacion_base = 1000
+monedas_recogidas = 50
+tiempo_restante = 30
+
+# Cálculo
+puntuacion_final = calcular_puntuacion_final(puntuacion_base, monedas_recogidas, tiempo_restante)
+                        </div>
+                        
+                        <div class="result-display" id="scoreFunctionResult">
+Presiona "Calcular Puntuación" para ver el resultado.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Interactivo -->
+        <div class="quiz-section">
+            <div class="lesson-title">
+                <span class="emoji">🏆</span>
+                <span>¡Pon a Prueba tus Conocimientos!</span>
+            </div>
+            
+            <div class="quiz-question">
+                <h4>Pregunta 1: ¿Cuál es la palabra clave para definir una función en Python?</h4>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectOption(this, false, 0)">
+                        <code>function</code>
+                    </div>
+                    <div class="quiz-option" onclick="selectOption(this, true, 0)">
+                        <code>def</code>
+                    </div>
+                    <div class="quiz-option" onclick="selectOption(this, false, 0)">
+                        <code>func</code>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quiz-question">
+                <h4>Pregunta 2: Si una función necesita enviar un resultado de vuelta, ¿qué palabra clave usarías?</h4>
+                <div class="quiz-options">
+                    <div class="quiz-option" onclick="selectOption(this, false, 1)">
+                        <code>print</code>
+                    </div>
+                    <div class="quiz-option" onclick="selectOption(this, true, 1)">
+                        <code>return</code>
+                    </div>
+                    <div class="quiz-option" onclick="selectOption(this, false, 1)">
+                        <code>output</code>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn" onclick="checkQuiz()">🎯 Verificar Respuestas</button>
+            <div id="quizResults"></div>
+        </div>
+
+        <div class="game-card" style="text-align: center; background: linear-gradient(45deg, #27AE60, #F39C12);">
+            <h2>🎉 ¡Felicitaciones!</h2>
+            <p>Has completado el módulo de Funciones en Python. Ya sabes cómo:</p>
+            <ul style="list-style: none; padding: 0; margin: 20px 0;">
+                <li>✅ Definir y llamar funciones para organizar tu código</li>
+                <li>✅ Usar parámetros para pasar información a las funciones</li>
+                <li>✅ Utilizar <code>return</code> para obtener resultados de las funciones</li>
+                <li>✅ Crear código más modular y reutilizable para tus juegos</li>
+            </ul>
+            <p><strong>¡Estás listo para el próximo nivel! 🚀</strong></p>
+        </div>
+    </div>
+
+    <script>
+        let quizAnswers = [null, null];
+        
+        function runCombatSimulation() {
+            const heroAttack = parseInt(document.getElementById('heroAttack').value);
+            const enemyDefense = parseInt(document.getElementById('enemyDefense').value);
+            let enemyHealth = parseInt(document.getElementById('enemyHealth').value);
+
+            // Función para calcular daño
+            function calcular_dano(ataque, defensa) {
+                return Math.max(0, ataque - defensa);
+            }
+
+            const damageDealt = calcular_dano(heroAttack, enemyDefense);
+            enemyHealth = Math.max(0, enemyHealth - damageDealt);
+
+            document.getElementById('combatFunctionCode').innerHTML = `# Definición de la función de daño\ndef calcular_dano(ataque, defensa):\n    dano_real = max(0, ataque - defensa)\n    return dano_real\n\n# Variables del combate\nataque_heroe = ${heroAttack}\ndefensa_enemigo = ${enemyDefense}\nvida_enemigo = ${document.getElementById('enemyHealth').value}\n\n# Simulación\ndano_infligido = calcular_dano(ataque_heroe, defensa_enemigo) # -> ${damageDealt}\nvida_enemigo_final = vida_enemigo - dano_infligido # -> ${enemyHealth}`;
+
+            let resultText = `Daño infligido: ${damageDealt}<br>Vida restante del enemigo: ${enemyHealth}`;
+            if (enemyHealth <= 0) {
+                resultText += `<br><strong style="color: #27AE60;">¡Enemigo Derrotado!</strong>`;
+            }
+            document.getElementById('combatFunctionResult').innerHTML = resultText;
+        }
+
+        function calculateFinalScore() {
+            const baseScore = parseInt(document.getElementById('baseScore').value);
+            const coinsCollected = parseInt(document.getElementById('coinsCollected').value);
+            const timeLeft = parseInt(document.getElementById('timeLeft').value);
+
+            // Función para calcular la puntuación
+            function calcular_puntuacion_final(puntuacion_base, monedas, tiempo) {
+                const bonificacion_monedas = monedas * 2;
+                const bonificacion_tiempo = tiempo * 5;
+                return puntuacion_base + bonificacion_monedas + bonificacion_tiempo;
+            }
+
+            const finalScore = calcular_puntuacion_final(baseScore, coinsCollected, timeLeft);
+
+            document.getElementById('scoreFunctionCode').innerHTML = `# Función para calcular la puntuación\ndef calcular_puntuacion_final(puntuacion_base, monedas, tiempo):\n    bonificacion_monedas = monedas * 2\n    bonificacion_tiempo = tiempo * 5\n    puntuacion_total = puntuacion_base + bonificacion_monedas + bonificacion_tiempo\n    return puntuacion_total\n\n# Variables\npuntuacion_base = ${baseScore}\nmonedas_recogidas = ${coinsCollected}\ntiempo_restante = ${timeLeft}\n\n# Cálculo\npuntuacion_final = calcular_puntuacion_final(puntuacion_base, monedas_recogidas, tiempo_restante) # -> ${finalScore}`;
+
+            document.getElementById('scoreFunctionResult').innerHTML = `<strong>Puntuación Final:</strong> ${finalScore}`;
+        }
+        
+        function selectOption(element, isCorrect, questionIndex) {
+            const siblings = element.parentNode.children;
+            for (let sibling of siblings) {
+                sibling.classList.remove('selected');
+            }
+            
+            element.classList.add('selected');
+            quizAnswers[questionIndex] = isCorrect;
+        }
+        
+        function checkQuiz() {
+            let score = 0;
+            let total = quizAnswers.length;
+            
+            for (let answer of quizAnswers) {
+                if (answer === true) score++;
+            }
+            
+            const resultsDiv = document.getElementById('quizResults');
+            const percentage = (score / total) * 100;
+            
+            let message, emoji, color;
+            if (percentage === 100) {
+                message = "¡Perfecto! Eres un maestro de las funciones 🏆";
+                emoji = "🎉";
+                color = "#27AE60";
+            } else if (percentage >= 50) {
+                message = "¡Bien hecho! Sigue practicando 👍";
+                emoji = "⭐";
+                color = "#F39C12";
+            } else {
+                message = "Sigue estudiando, ¡puedes hacerlo mejor! 💪";
+                emoji = "📚";
+                color = "#E74C3C";
+            }
+            
+            resultsDiv.innerHTML = `
+                <div style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid ${color};
+">
+                    <h4 style="color: ${color};">${emoji} Resultados del Quiz</h4>
+                    <p>Puntuación: ${score}/${total} (${percentage.toFixed(0)}%)</p>
+                    <p>${message}</p>
+                </div>
+            `;
+        }
+        
+        // Inicializar la página
+        runCombatSimulation();
+        calculateFinalScore();
+    </script>
+</body>
+</html>

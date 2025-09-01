@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Python Game Academy - Polimorfismo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #2C3E50 0%, #34495E 100%);
+            font-family: 'Arial', sans-serif;
+            color: #E0E0E0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(0,0,0,0.3);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .lesson-title {
+            font-size: 2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #27AE60; /* Primary Accent */
+        }
+
+        .code-block {
+            background: #1A1A1A;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            border-left: 4px solid #27AE60; /* Primary Accent */
+            position: relative;
+            overflow-x: auto;
+        }
+
+        .code-block::before {
+            content: 'Python';
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 12px;
+            color: #888; /* Keep subtle */
+        }
+
+        .interactive-area {
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .input-group {
+            margin: 15px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.15); /* More opaque for contrast */
+            color: #E0E0E0;
+            font-size: 16px;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #F39C12; /* Secondary Accent for focus */
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #27AE60, #F39C12); /* Primary and Secondary Accent */
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 5px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .character-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #27AE60, #F39C12); /* Primary and Secondary Accent */
+            transition: width 0.5s ease;
+        }
+
+        .quiz-section {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .quiz-question {
+            margin: 20px 0;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .quiz-option {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .quiz-option:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: #27AE60; /* Primary Accent */
+        }
+
+        .quiz-option.selected {
+            background: rgba(39, 174, 96, 0.3); /* Primary Accent with transparency */
+            border-color: #27AE60; /* Primary Accent */
+        }
+
+        .result-display {
+            background: rgba(0,0,0,0.4);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            min-height: 100px;
+            font-family: 'Courier New', monospace;
+            color: #E0E0E0; /* Light Gray */
+        }
+
+        .game-simulator {
+            background: linear-gradient(45deg, #2C3E50, #34495E);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .bounce {
+            animation: bounce 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎮 Python Game Academy</h1>
+            <p>¡Aprende a programar creando videojuegos increíbles!</p>
+            <div style="margin-top: 20px;">
+                <span class="emoji bounce">🐍</span>
+                <span class="emoji bounce" style="animation-delay: 0.2s;">⚔️</span>
+                <span class="emoji bounce" style="animation-delay: 0.4s;">🏆</span>
+            </div>
+        </div>
+
+        <!-- Módulo 12: Polimorfismo -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">🎭</span>
+                <span>Módulo 12: Polimorfismo - Comportamientos Diversos para Entidades Similares</span>
+            </div>
+            
+            <p>¡Bienvenido al Módulo 12! Ya dominas las Clases, los Objetos y la Herencia. Ahora, vamos a explorar el <strong>Polimorfismo</strong>, un concepto que te permitirá escribir código más flexible y elegante, especialmente útil cuando trabajas con jerarquías de clases en tus juegos.</p>
+
+            <h3>🤔 ¿Qué es el Polimorfismo?</h3>
+            <p>La palabra "polimorfismo" viene del griego y significa "muchas formas". En POO, se refiere a la capacidad de objetos de diferentes clases de responder al mismo mensaje (es decir, a la misma llamada a un método) de maneras específicas y propias de cada clase. Es decir, puedes tratar a objetos de diferentes tipos de la misma manera, y cada uno se comportará según su propia definición.</p>
+            
+            <p>Imagina que tienes un botón de "Reproducir". Este botón puede reproducir una canción en un reproductor de música, un video en un reproductor de video, o iniciar un nivel en un juego. El botón es el mismo, la acción es "reproducir", pero el resultado es diferente según el objeto al que se aplica.</p>
+            
+            <div class="code-block">
+# Reutilizamos nuestras clases del Módulo 11
+class Personaje:
+    def __init__(self, nombre, vida, ataque):
+        self.nombre = nombre
+        self.vida = vida
+        self.ataque = ataque
+
+    def accion_especial(self):
+        return f"{self.nombre} realiza una acción genérica."
+
+    def __str__(self):
+        return f"{self.nombre} (Vida: {self.vida}, Ataque: {self.ataque})"
+
+class Mago(Personaje):
+    def __init__(self, nombre, vida, ataque, mana):
+        super().__init__(nombre, vida, ataque)
+        self.mana = mana
+
+    def accion_especial(self): # Sobreescritura
+        return f"{self.nombre} lanza un hechizo mágico con {self.mana} de maná."
+
+class Guerrero(Personaje):
+    def __init__(self, nombre, vida, ataque, armadura):
+        super().__init__(nombre, vida, ataque)
+        self.armadura = armadura
+
+    def accion_especial(self): # Sobreescritura
+        return f"{self.nombre} blande su espada con {self.armadura} de armadura."
+
+class Monstruo(Personaje):
+    def __init__(self, nombre, vida, ataque, tipo):
+        super().__init__(nombre, vida, ataque)
+        self.tipo = tipo
+
+    def accion_especial(self): # Sobreescritura
+        return f"{self.nombre} ({self.tipo}) ruge amenazadoramente."
+
+# Creamos una lista de diferentes tipos de personajes
+entidades = [
+    Personaje("Aldeano", 50, 5),
+    Mago("Merlín", 70, 12, 80),
+    Guerrero("Conan", 110, 25, 60),
+    Monstruo("Goblin", 40, 8, "Verde"),
+    Mago("Morgana", 75, 15, 90)
+]
+
+print("\n--- Campo de Batalla Polimórfico ---")
+for entidad in entidades:
+    print(entidad.accion_especial())
+            </div>
+            <p>Observa cómo, aunque llamamos al mismo método <code>accion_especial()</code> en cada objeto, el comportamiento es diferente y específico para cada tipo de entidad. ¡Esto es polimorfismo en acción!</p>
+        </div>
+
+        <!-- Aplicación Interactiva: Simulación de Acciones Polimórficas -->
+        <div class="game-card">
+            <div class="lesson-title">
+                <span class="emoji">⚔️</span>
+                <span>Aplicación Interactiva: Simulación de Acciones Polimórficas</span>
+            </div>
+            
+            <p>¡Añade diferentes tipos de entidades al campo y observa cómo cada una realiza su acción especial!</p>
+            
+            <div class="interactive-area">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <div class="input-group">
+                            <label>Tipo de Entidad:</label>
+                            <select id="entityTypeSelect" onchange="updateEntityInputs()">
+                                <option value="Personaje">Personaje Genérico</option>
+                                <option value="Mago">Mago</option>
+                                <option value="Guerrero">Guerrero</option>
+                                <option value="Monstruo">Monstruo</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label>Nombre:</label>
+                            <input type="text" id="entityName" value="">
+                        </div>
+                        <div class="input-group">
+                            <label>Vida:</label>
+                            <input type="number" id="entityHealth" value="100">
+                        </div>
+                        <div class="input-group">
+                            <label>Ataque:</label>
+                            <input type="number" id="entityAttack" value="15">
+                        </div>
+                        <div class="input-group" id="specificAttrGroup">
+                            <!-- Atributo específico de la clase derivada -->
+                        </div>
+                        <button class="btn" onclick="addEntity()">➕ Añadir Entidad</button>
+                        <button class="btn" onclick="performAllActions()">▶️ Realizar Todas las Acciones</button>
+                        <button class="btn" onclick="clearEntities()">🗑️ Limpiar Campo</button>
+                    </div>
+                    
+                    <div>
+                        <h4>Entidades en el Campo:</h4>
+                        <div class="code-block" id="entityListDisplay">
+                            <p>Añade entidades para verlas aquí.</p>
+                        </div>
+                        <h4>Resultados de Acciones:</h4>
+                        <div class="result-display" id="actionResults">
+                            <p>Presiona "Realizar Todas las Acciones" para ver los resultados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-card" style="text-align: center; background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+">
+            <h2>🎉 ¡Felicitaciones!</h2>
+            <p>Has completado el módulo sobre Polimorfismo en Python. Ahora sabes cómo:</p>
+            <ul style="list-style: none; padding: 0; margin: 20px 0;">
+                <li>✅ Entender el concepto de polimorfismo en POO</li>
+                <li>✅ Hacer que objetos de diferentes clases respondan al mismo método de forma única</li>
+                <li>✅ Escribir código más flexible y extensible</li>
+                <li>✅ Aplicar el polimorfismo para manejar diversas entidades de juego de manera uniforme</li>
+            </ul>
+            <p><strong>¡Tu código de juego es ahora más adaptable y poderoso! 🚀</strong></p>
+        </div>
+    </div>
+
+    <script>
+        // Simulación de clases Python en JavaScript para la interactividad
+        class PersonajeJS {
+            constructor(nombre, vida, ataque) {
+                this.nombre = nombre;
+                this.vida = vida;
+                this.ataque = ataque;
+                this.type = "Personaje";
+            }
+            accion_especial() {
+                return `${this.nombre} (Genérico) realiza una acción genérica.`;
+            }
+            getDisplayInfo() {
+                return `${this.nombre} (${this.type}) - Vida: ${this.vida}, Ataque: ${this.ataque}`;
+            }
+        }
+
+        class MagoJS extends PersonajeJS {
+            constructor(nombre, vida, ataque, mana) {
+                super(nombre, vida, ataque);
+                this.mana = mana;
+                this.type = "Mago";
+            }
+            accion_especial() {
+                return `${this.nombre} (Mago) lanza un hechizo mágico con ${this.mana} de maná.`;
+            }
+            getDisplayInfo() {
+                return `${super.getDisplayInfo()}, Maná: ${this.mana}`;
+            }
+        }
+
+        class GuerreroJS extends PersonajeJS {
+            constructor(nombre, vida, ataque, armadura) {
+                super(nombre, vida, ataque);
+                this.armadura = armadura;
+                this.type = "Guerrero";
+            }
+            accion_especial() {
+                return `${this.nombre} (Guerrero) blande su espada con ${this.armadura} de armadura.`;
+            }
+            getDisplayInfo() {
+                return `${super.getDisplayInfo()}, Armadura: ${this.armadura}`;
+            }
+        }
+
+        class MonstruoJS extends PersonajeJS {
+            constructor(nombre, vida, ataque, tipo) {
+                super(nombre, vida, ataque);
+                this.tipo = tipo;
+                this.type = "Monstruo";
+            }
+            accion_especial() {
+                return `${this.nombre} (${this.tipo}) ruge amenazadoramente.`;
+            }
+            getDisplayInfo() {
+                return `${super.getDisplayInfo()}, Tipo: ${this.tipo}`;
+            }
+        }
+
+        const derivedClassMap = {
+            "Personaje": { constructor: PersonajeJS, attr: null, label: null, default: null },
+            "Mago": { constructor: MagoJS, attr: "mana", label: "Maná", default: 100 },
+            "Guerrero": { constructor: GuerreroJS, attr: "armadura", label: "Armadura", default: 50 },
+            "Monstruo": { constructor: MonstruoJS, attr: "tipo", label: "Tipo", default: "Bestia" }
+        };
+
+        let entities = [];
+
+        function updateEntityInputs() {
+            const entityType = document.getElementById('entityTypeSelect').value;
+            const specificAttrGroup = document.getElementById('specificAttrGroup');
+            const classInfo = derivedClassMap[entityType];
+
+            specificAttrGroup.innerHTML = ''; // Limpiar
+
+            if (classInfo.attr) {
+                const inputType = (classInfo.attr === "tipo") ? "text" : "number";
+                specificAttrGroup.innerHTML = `
+                    <label>${classInfo.label}:</label>
+                    <input type="${inputType}" id="specificAttr" value="${classInfo.default}">
+                `;
+            }
+        }
+
+        function addEntity() {
+            const entityType = document.getElementById('entityTypeSelect').value;
+            const name = document.getElementById('entityName').value || entityType;
+            const health = parseInt(document.getElementById('entityHealth').value);
+            const attack = parseInt(document.getElementById('entityAttack').value);
+            const specificAttrValue = document.getElementById('specificAttr') ? document.getElementById('specificAttr').value : null;
+
+            let newEntity;
+            const classInfo = derivedClassMap[entityType];
+
+            if (classInfo.attr === "tipo") {
+                newEntity = new classInfo.constructor(name, health, attack, specificAttrValue);
+            } else if (classInfo.attr) {
+                newEntity = new classInfo.constructor(name, health, attack, parseInt(specificAttrValue));
+            } else {
+                newEntity = new classInfo.constructor(name, health, attack);
+            }
+            
+            entities.push(newEntity);
+            displayEntities();
+        }
+
+        function displayEntities() {
+            const entityListDisplay = document.getElementById('entityListDisplay');
+            if (entities.length === 0) {
+                entityListDisplay.innerHTML = '<p>Añade entidades para verlas aquí.</p>';
+                return;
+            }
+            let html = '';
+            entities.forEach((entity, index) => {
+                html += `<p>${index + 1}. ${entity.getDisplayInfo()}</p>`;
+            });
+            entityListDisplay.innerHTML = html;
+        }
+
+        function performAllActions() {
+            const actionResults = document.getElementById('actionResults');
+            if (entities.length === 0) {
+                actionResults.innerHTML = '<p>No hay entidades en el campo para realizar acciones.</p>';
+                return;
+            }
+            let resultsHtml = '';
+            entities.forEach(entity => {
+                resultsHtml += `<p>${entity.accion_especial()}</p>`;
+            });
+            actionResults.innerHTML = resultsHtml;
+        }
+
+        function clearEntities() {
+            entities = [];
+            displayEntities();
+            document.getElementById('actionResults').innerHTML = '<p>Presiona "Realizar Todas las Acciones" para ver los resultados.</p>';
+        }
+
+        // Inicializar la interfaz al cargar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            updateEntityInputs();
+            // Añadir algunas entidades por defecto para empezar
+            document.getElementById('entityTypeSelect').value = "Mago";
+            document.getElementById('entityName').value = "Merlín";
+            updateEntityInputs();
+            addEntity();
+
+            document.getElementById('entityTypeSelect').value = "Guerrero";
+            document.getElementById('entityName').value = "Conan";
+            updateEntityInputs();
+            addEntity();
+
+            document.getElementById('entityTypeSelect').value = "Monstruo";
+            document.getElementById('entityName').value = "Ogro";
+            updateEntityInputs();
+            addEntity();
+        });
+    </script>
+</body>
+</html>
